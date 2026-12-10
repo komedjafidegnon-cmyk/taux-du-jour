@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TAUX DU JOUR – Monnaies, cryptos, métaux et pétrole en FCFA</title>
+  <meta name="description" content="Taux de change vers le FCFA, cours des cryptomonnaies, de l'or, de l'argent et du platine, mis à jour toutes les 5 minutes.">
+  <meta name="theme-color" content="#1d4ed8">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div class="top-row">
+        <h1 class="brand">TAUX DU JOUR <small>Monnaies, cryptos, métaux et pétrole</small></h1>
+        <button type="button" class="refresh" id="refresh-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          <span>Actualiser</span>
+        </button>
+      </div>
+      <p class="global-stamp" id="global-stamp" aria-live="polite">Chargement…</p>
+      <nav class="tabs" role="tablist" aria-label="Sections">
+        <button type="button" class="tab" role="tab" id="tab-monnaies" aria-controls="monnaies" aria-selected="true" data-tab="monnaies">Monnaies</button>
+        <button type="button" class="tab" role="tab" id="tab-cryptos" aria-controls="cryptos" aria-selected="false" data-tab="cryptos">Cryptos</button>
+        <button type="button" class="tab" role="tab" id="tab-metaux" aria-controls="metaux" aria-selected="false" data-tab="metaux">Métaux</button>
+        <button type="button" class="tab" role="tab" id="tab-petrole" aria-controls="petrole" aria-selected="false" data-tab="petrole">Pétrole</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- A. MONNAIES -->
+    <section id="monnaies" role="tabpanel" aria-labelledby="tab-monnaies">
+      <div class="section-head">
+        <h2>Monnaies</h2>
+        <span class="stamp" id="stamp-monnaies"></span>
+      </div>
+
+      <div class="card converter">
+        <h3>Convertir en FCFA</h3>
+        <div class="conv-fields">
+          <div class="field">
+            <label for="conv-amount">Montant</label>
+            <input id="conv-amount" type="text" inputmode="decimal" autocomplete="off" value="100">
+          </div>
+          <div class="field">
+            <label for="conv-from">Monnaie de départ</label>
+            <select id="conv-from"></select>
+          </div>
+        </div>
+        <div class="conv-result" aria-live="polite">
+          <div class="conv-big" id="conv-big"><span class="unavailable">Chargement…</span></div>
+          <p class="conv-sub" id="conv-sub"></p>
+        </div>
+      </div>
+
+      <div id="monnaies-notice"></div>
+      <div class="grid" id="monnaies-grid"></div>
+    </section>
+
+    <!-- B. CRYPTOMONNAIES -->
+    <section id="cryptos" role="tabpanel" aria-labelledby="tab-cryptos" hidden>
+      <div class="section-head">
+        <h2>Cryptomonnaies</h2>
+        <span class="stamp" id="stamp-cryptos"></span>
+      </div>
+      <div id="cryptos-notice"></div>
+      <div class="grid" id="cryptos-grid"></div>
+    </section>
+
+    <!-- C. MÉTAUX -->
+    <section id="metaux" role="tabpanel" aria-labelledby="tab-metaux" hidden>
+      <div class="section-head">
+        <h2>Métaux précieux</h2>
+        <span class="stamp" id="stamp-metaux"></span>
+      </div>
+      <div id="metaux-notice"></div>
+      <div class="grid" id="metaux-grid"></div>
+    </section>
+
+    <!-- D. PÉTROLE -->
+    <section id="petrole" role="tabpanel" aria-labelledby="tab-petrole" hidden>
+      <div class="section-head">
+        <h2>Pétrole</h2>
+        <span class="stamp" id="stamp-petrole"></span>
+      </div>
+      <div class="notice">Prix d'exemple, non actualisés. Ce ne sont pas des cours en direct. Ils se modifient dans le fichier app.js (OIL_EXAMPLE).</div>
+      <div class="grid" id="petrole-grid" style="margin-top:12px"></div>
+    </section>
+
+    <p class="foot">Taux indicatifs, fournis tels quels par leurs sources. Ils ne sont pas des cotations pour une transaction.</p>
+  </main>
+
+  <a class="whatsapp" id="whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="Nous écrire sur WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+  </a>
+
+  <script src="app.js"></script>
+</body>
+</html>
