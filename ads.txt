@@ -1,0 +1,5 @@
+# ads.txt de TAUX DU JOUR
+# Ne rien ajouter tant que vous n'avez pas votre identifiant éditeur.
+# Après l'approbation AdSense, ajoutez la ligne suivante, avec VOTRE identifiant (visible dans AdSense) :
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+# Pour AdMaven, ajoutez les lignes indiquées dans votre compte AdMaven si elles vous sont demandées.
