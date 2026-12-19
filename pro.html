@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#c5a04a">
+  <link rel="stylesheet" href="style.css">
+  <title>IZECHANGE Pro</title>
+  <style>
+    .pro-wrap{max-width:760px;margin:26px auto 120px}.pro-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.pro-plan{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card);cursor:pointer}.pro-plan:has(input:checked){border:2px solid var(--gold,#c5a04a);background:var(--surface,#fffaf0)}.pro-plan input{margin-right:6px}.pro-price{font-size:1.25rem;font-weight:800;display:block;margin-top:9px}.pro-field{display:grid;gap:6px;margin:12px 0}.pro-field input,.pro-field select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card);color:var(--ink)}.pro-methods{display:grid;gap:10px;margin-top:18px}.pro-methods button{width:100%;min-height:48px}.pro-status{margin-top:14px;overflow-wrap:anywhere}.pro-paybox{display:none;margin-top:16px}.pro-paybox.show{display:block}.pro-qr{display:block;margin:12px auto;max-width:220px;background:#fff;padding:10px;border-radius:10px}.pro-address{font-size:.85rem;overflow-wrap:anywhere;user-select:all}.pro-muted{color:var(--ink-soft);font-size:.9rem}.pro-back{display:inline-block;margin:12px 0}.pro-note{font-size:.83rem;color:var(--ink-soft)}@media(max-width:560px){.pro-plans{grid-template-columns:1fr}.pro-wrap{margin:16px auto 110px}}
+  </style>
+</head>
+<body>
+  <header class="site-top"><div class="wrap"><a class="brand" href="index.html">IZECHANGE</a></div></header>
+  <main class="wrap pro-wrap">
+    <a class="back-link pro-back" href="index.html">← Retour à IzeChange</a>
+    <article class="card legal">
+      <h1>IZECHANGE Pro</h1>
+      <p>Choisissez votre abonnement, puis votre moyen de paiement. Votre accès est activé automatiquement après confirmation du paiement par le prestataire.</p>
+      <h2>1. Choisissez votre formule</h2>
+      <div class="pro-plans" role="radiogroup" aria-label="Formule Pro">
+        <label class="pro-plan"><input type="radio" name="plan" value="1m" checked><strong>1 mois</strong><span class="pro-price">2 000 FCFA</span><small>ou 3 USDT</small></label>
+        <label class="pro-plan"><input type="radio" name="plan" value="3m"><strong>3 mois</strong><span class="pro-price">5 000 FCFA</span><small>ou 8 USDT</small></label>
+        <label class="pro-plan"><input type="radio" name="plan" value="1y"><strong>1 an</strong><span class="pro-price">18 000 FCFA</span><small>ou 30 USDT</small></label>
+      </div>
+      <h2 style="margin-top:24px">2. Vos coordonnées</h2>
+      <form id="pro-form">
+        <div class="pro-field"><label for="pro-first">Prénom</label><input id="pro-first" name="firstName" autocomplete="given-name" required maxlength="50"></div>
+        <div class="pro-field"><label for="pro-last">Nom</label><input id="pro-last" name="lastName" autocomplete="family-name" required maxlength="50"></div>
+        <div class="pro-field"><label for="pro-email">Adresse e-mail</label><input id="pro-email" name="email" type="email" autocomplete="email" required maxlength="255"></div>
+        <div class="pro-field"><label for="pro-country">Pays</label><select id="pro-country" name="countryCode"><option value="TG" selected>Togo (+228)</option><option value="BJ">Bénin</option><option value="CI">Côte d’Ivoire</option><option value="SN">Sénégal</option><option value="BF">Burkina Faso</option><option value="ML">Mali</option><option value="NE">Niger</option><option value="GH">Ghana</option><option value="NG">Nigeria</option><option value="FR">France</option><option value="US">États-Unis</option></select></div>
+        <div class="pro-field"><label for="pro-phone">Téléphone (chiffres uniquement)</label><input id="pro-phone" name="phone" inputmode="numeric" autocomplete="tel-national" required pattern="[0-9]{6,15}" maxlength="15"></div>
+        <div class="pro-methods">
+          <button class="btn" id="pay-chariow" type="button">Payer avec Chariow - Moov, Orange, Wave, MTN, Carte</button>
+          <div class="pro-field"><label for="pro-network">Réseau USDT</label><select id="pro-network"><option value="usdttrc20">USDT TRC20 (TRON)</option><option value="usdtbsc">USDT BEP20 (BNB Smart Chain)</option></select></div>
+          <button class="btn ghost" id="pay-crypto" type="button">Payer en Crypto USDT</button>
+        </div>
+      </form>
+      <div id="pro-status" class="notice pro-status" role="status" aria-live="polite" hidden></div>
+      <section id="pro-paybox" class="card pro-paybox">
+        <h2>Finaliser le paiement USDT</h2>
+        <p id="pro-amount"></p>
+        <img id="pro-qr" class="pro-qr" alt="QR code de paiement USDT" hidden>
+        <p class="pro-muted">Adresse de paiement :</p>
+        <p id="pro-address" class="pro-address"></p>
+        <button class="btn ghost" type="button" id="copy-address">Copier l’adresse</button>
+        <p class="pro-note">Envoyez uniquement l’USDT sur le réseau indiqué. Un transfert sur un autre réseau peut entraîner une perte définitive. N’envoyez pas deux fois le même paiement.</p>
+      </section>
+      <p class="pro-note">L’activation dépend de la confirmation reçue par le prestataire. Ne payez pas une deuxième fois si le statut reste en attente : vérifiez d’abord votre e-mail.</p>
+      <p class="pro-note">Les moyens disponibles chez Chariow dépendent du pays et de la configuration du compte marchand. Les prestataires peuvent appliquer leurs propres contrôles réglementaires.</p>
+    </article>
+    <footer class="site-footer"><nav aria-label="Informations"><a href="index.html">Accueil</a><a href="a-propos.html">À propos</a><a href="confidentialite.html">Confidentialité</a><a href="contact.html">Contact</a><a href="conditions.html">Conditions d’utilisation</a></nav><p class="rights">© 2026 IZECHANGE - Tous droits réservés</p></footer>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" referrerpolicy="no-referrer"></script>
+  <script src="pro.js" defer></script>
+  <script src="animations.js" defer></script>
+</body>
+</html>
