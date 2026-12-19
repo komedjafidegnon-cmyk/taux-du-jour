@@ -1,8 +1,0 @@
-name = "taux-du-jour"
-main = "worker.js"
-compatibility_date = "2024-01-01"
-
-[vars]
-PAYMENTS_MODE = "test"
-CRYPTO_API_BASE = "https://api-sandbox.nowpayments.io/v1"
-MAIL_FROM = "IZECHANGE <support@izechange.site>"
