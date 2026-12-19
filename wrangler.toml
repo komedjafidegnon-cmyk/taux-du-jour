@@ -1,5 +1,5 @@
 name = "taux-du-jour"
-main = "src/index.js"
+main = "worker.js"
 compatibility_date = "2024-01-01"
 
 [vars]
@@ -7,7 +7,7 @@ PAYMENTS_MODE = "test"
 CRYPTO_API_BASE = "https://api-sandbox.nowpayments.io/v1"
 MAIL_FROM = "IZECHANGE <support@izechange.site>"
 
-# Pour l'instant, pas de DB, on l'ajoutera après
+# Base D1 désactivée pour l'instant, on la remettra après
 # [[d1_databases]]
 # binding = "DB"
 # database_name = "izechange-pro"
