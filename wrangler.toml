@@ -1,18 +1,14 @@
-name = "izechange-payments"
-main = "worker.js"
-compatibility_date = "2026-12-19"
-workers_dev = false
-
-routes = [
-  { pattern = "izechange.site/api/*", zone_name = "izechange.site" }
-]
-
-[[d1_databases]]
-binding = "DB"
-database_name = "izechange-pro"
-database_id = "REMPLACER_PAR_ID_DE_LA_BASE_D1"
+name = "taux-du-jour"
+main = "src/index.js"
+compatibility_date = "2024-01-01"
 
 [vars]
 PAYMENTS_MODE = "test"
 CRYPTO_API_BASE = "https://api-sandbox.nowpayments.io/v1"
 MAIL_FROM = "IZECHANGE <support@izechange.site>"
+
+# Pour l'instant, pas de DB, on l'ajoutera après
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "izechange-pro"
+# database_id = "METS-TON-ID-ICI"
