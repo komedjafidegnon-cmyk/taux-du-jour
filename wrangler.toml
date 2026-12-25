@@ -1,0 +1,18 @@
+name = "izechange-payments"
+main = "worker.js"
+compatibility_date = "2026-12-19"
+workers_dev = false
+
+routes = [
+  { pattern = "izechange.site/api/*", zone_name = "izechange.site" }
+]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "izechange-pro"
+database_id = "REMPLACER_PAR_ID_DE_LA_BASE_D1"
+
+[vars]
+PAYMENTS_MODE = "test"
+CRYPTO_API_BASE = "https://api-sandbox.nowpayments.io/v1"
+MAIL_FROM = "IZECHANGE <support@izechange.site>"
