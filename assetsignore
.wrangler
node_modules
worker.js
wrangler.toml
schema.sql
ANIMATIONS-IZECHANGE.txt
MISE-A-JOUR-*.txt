@@ -1,0 +1,8 @@
+.git
+.wrangler
+node_modules
+worker.js
+wrangler.toml
+schema.sql
+ANIMATIONS-IZECHANGE.txt
+MISE-A-JOUR-*.txt
