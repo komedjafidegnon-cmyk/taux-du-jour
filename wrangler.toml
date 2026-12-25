@@ -1,11 +1,12 @@
-name = "izechange-payments"
+name = "taux-du-jour"
 main = "worker.js"
-compatibility_date = "2026-12-19"
-workers_dev = false
+compatibility_date = "2026-12-01"
+workers_dev = true
+keep_vars = true
 
 routes = [
-  { pattern = "izechange.site/api/*", zone_name = "izechange.site" },
-  { pattern = "www.izechange.site/api/*", zone_name = "izechange.site" }
+  { pattern = "izechange.site", custom_domain = true },
+  { pattern = "www.izechange.site", custom_domain = true }
 ]
 
 [[d1_databases]]
@@ -17,3 +18,6 @@ database_id = "b8d21269-a14c-455a-a52d-c264e69737cf"
 PAYMENTS_MODE = "test"
 CRYPTO_API_BASE = "https://api-sandbox.nowpayments.io/v1"
 MAIL_FROM = "IZECHANGE <support@izechange.site>"
+
+[assets]
+directory = "./"
