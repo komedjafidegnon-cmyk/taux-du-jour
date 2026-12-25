@@ -4,13 +4,14 @@ compatibility_date = "2026-12-19"
 workers_dev = false
 
 routes = [
-  { pattern = "izechange.site/api/*", zone_name = "izechange.site" }
+  { pattern = "izechange.site/api/*", zone_name = "izechange.site" },
+  { pattern = "www.izechange.site/api/*", zone_name = "izechange.site" }
 ]
 
 [[d1_databases]]
 binding = "DB"
 database_name = "izechange-pro"
-database_id = "REMPLACER_PAR_ID_DE_LA_BASE_D1"
+database_id = "b8d21269-a14c-455a-a52d-c264e69737cf"
 
 [vars]
 PAYMENTS_MODE = "test"
