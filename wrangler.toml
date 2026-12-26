@@ -20,4 +20,4 @@ CRYPTO_API_BASE = "https://api-sandbox.nowpayments.io/v1"
 MAIL_FROM = "IZECHANGE <support@izechange.site>"
 
 [assets]
-directory = "./"
+directory = "./public"
